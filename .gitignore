@@ -1,6 +1,0 @@
-node_modules/
-*.jks
-*.keystore
-android/sdk/
-android/app/out/
-*signing_key*
