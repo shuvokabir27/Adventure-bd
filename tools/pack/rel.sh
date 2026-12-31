@@ -7,5 +7,6 @@ git add -A; git status --short | head; git commit -qm "$2
 
 Co-Authored-By: Claude <noreply@anthropic.com>"; git push -q origin main
 B=/home/claude/src/$3; mkdir -p $B/make; cp /home/claude/kuakata-game/*.js /home/claude/kuakata-game/kuakata/shop.json $B/; cp /home/claude/kk/zero.py /tmp/ed35*.py /tmp/kk*.js /tmp/zcol.json /tmp/B $B/make/
+bash /home/claude/pushall.sh "$2"
 for i in $(seq 1 20); do sleep 8; if curl -s https://adventure-bd-server.kiksquad2.workers.dev/sw.js | cmp -s - public/sw.js; then echo live; break; fi; done
 cd /tmp/w; timeout 119 python3 -P lv2.py 2>&1 | grep -v "^ " | tail -2 | cut -c1-200
