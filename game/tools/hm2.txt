@@ -1,0 +1,8 @@
+S0='/home/claude/hcbd/s/'
+pg.evaluate("__hc.goHome(true)"); pg.wait_for_timeout(400)
+print(pg.evaluate("()=>JSON.stringify([...document.querySelectorAll('#hTabs button')].map(b=>b.textContent))"),pg.evaluate("()=>[document.documentElement.scrollWidth,innerWidth].join(' ')"))
+pg.evaluate("()=>{const s=document.querySelector('#hScroll');s.scrollTop=document.getElementById('sec-c_mega').offsetTop-60}"); pg.wait_for_timeout(500); pg.screenshot(path=S0+'t0.png')
+for i,(s,k) in enumerate([('c_mega','v1'),('c_smash','v1'),('c_fall','v0')]):
+    pg.evaluate("__hc.goHome(true)"); pg.click(f'.hc[data-sec="{s}"][data-k="{k}"]'); pg.wait_for_timeout(2500); pg.evaluate("()=>{for(let i=0;i<20;i++)__hc.advance(1/60)}"); pg.evaluate("D(3)"); pg.screenshot(path=S0+f't{i+1}.png'); print(s,pg.evaluate("()=>[mName.textContent,document.body.dataset.chal].join('|')"))
+pg.click('#go'); pg.wait_for_timeout(600); pg.evaluate("D(3)"); pg.wait_for_timeout(500); pg.screenshot(path=S0+'t4.png'); pg.evaluate("window.__back()"); print(pg.evaluate("()=>__hc.game.phase"))
+pg.set_viewport_size({'width':860,'height':400}); pg.evaluate("__hc.set.jang=3;__hc.startDrive();for(let i=0;i<420;i++){__hc.advance(1/60)}"); pg.evaluate("D(4)"); pg.screenshot(path=S0+'t5.png')

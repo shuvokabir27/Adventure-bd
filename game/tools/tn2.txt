@@ -1,0 +1,16 @@
+exec(open('/home/claude/hcbd/tn1.txt').read().split('k=0')[0])
+U="(c)=>{const f=new Function('X','h','return '+c);let n=0;while(n<60*40&&!f(__hc.X,__hc)){__hc.advance(1/60);__hc.updateCam(1/60);n++}return (n/60).toFixed(1)}"
+def until(c,k): print(k,pg.evaluate(U,c),pg.evaluate(st)[:260],flush=True); shot('t%d'%k)
+def step(t): pg.evaluate(RUNF,t)
+try:
+    go('c_mega',0,'day',6); G="()=>{const X=__hc.X;X.good=true;X.bad=0}"
+    step(.1); pg.evaluate(G); until("X.hitN>0",0); step(.12); shot('t0'); until("X.v.pos.z<20",1); until("X.v.pos.z<-90",2); until("X.v.pos.z<-120",3); until("X.v.cm!==undefined",4); step(3); pg.evaluate("()=>{__hc.X.bad=1}"); until("X.v.pos.z<-105",5); until("X.v.cm!==undefined",6); step(2.4); pg.evaluate("()=>{__hc.X.bad=2}"); until("X.hitN>6",7); step(.6); shot('t7')
+    go('c_smash',0,'day',3); 
+    for i in range(4): until("h.vehicles.some(v=>v.state==='wreck'&&!v.zz&&(v.zz=1))",8+i); step(.13); shot('t%d'%(8+i))
+    go('c_fall',0,'day',3)
+    until("h.vehicles.some(v=>v.fly)",12); step(.55); shot('t12')
+    until("h.vehicles.some(v=>v.wet2)",13); step(.35); shot('t13')
+    for i in range(14,18): step(2.1); shot('t%d'%i); print(pg.evaluate(st)[:200])
+    go('c_smash',2,'day',4); until("h.vehicles.some(v=>v.state==='wreck'&&!v.zz&&(v.zz=1))",18); step(.2); shot('t18')
+    go('c_fall',1,'day',6); pg.evaluate("__hc.X.cam='river';__hc.X.camT=1e12"); until("h.vehicles.some(v=>v.wet2)",19); step(.2); shot('t19')
+except Exception as e: print('ERR',str(e)[:900])

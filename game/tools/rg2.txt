@@ -1,0 +1,10 @@
+import time
+errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:300]))
+pg.evaluate("window.__manual=true;__hc.goHome(false)")
+for p in ['c_mega','c_smash','c_fall','c_chain','c_rings','c_zig','jump','road','bridge','mount']:
+  for v in (range(3) if p in('c_mega','c_smash','c_fall') else [0]):
+    try:
+        t=time.time(); r0=pg.evaluate("""([p,v])=>{const h=__hc;h.set.place=p;h.set.cvar=v;h.set.scene='day';h.set.jang=6;h.setPlace();h.applyScene();h.startDrive();const X=h.X;let w=0,mx=0,last=X.round,o=[];for(let i=0;i<60*60;i++){const t=performance.now();h.advance(1/60);h.updateCam(1/60);w=Math.max(w,performance.now()-t);mx=Math.max(mx,h.vehicles.length);if(X.res.length)o[0]=X.res.map(x=>x===undefined?'.':x?1:0).join('')}return [o[0],X.i,'round '+X.round,'maxveh '+mx,'worst '+w.toFixed(0)+'ms','fx '+h.fxL.length,h.game.phase].join('  ')}""",[p,v]); print(p,v,r0,'%.1fs'%(time.time()-t),flush=True)
+        pg.evaluate("()=>{const h=__hc;h.goHome(true);h.goHome(false)}")
+    except Exception as e: print(p,v,'ERR',str(e)[:500],flush=True)
+print('errors',errs)

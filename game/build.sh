@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; mkdir -p dist; (cat src/index.head.html; cat src/0*.js; echo '</script></body></html>') > dist/index.html; cat src/0*.js > /tmp/a.mjs; node --check /tmp/a.mjs && wc -c dist/index.html
