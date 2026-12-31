@@ -1,0 +1,23 @@
+name: Copy the live game here
+on:
+  schedule: [{ cron: '7,37 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the newest web game and server from adventure-bd-server
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 https://github.com/shuvokabir27/adventure-bd-server /tmp/live
+          test -s /tmp/live/public/kuakata.js && test -s /tmp/live/src/index.js
+          sha=$(git -C /tmp/live rev-parse --short HEAD); msg=$(git -C /tmp/live log -1 --format=%s)
+          rm -rf web; mkdir web; git -C /tmp/live archive HEAD | tar x -C web
+          git add -A web
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "$msg" -m "From adventure-bd-server $sha"
+          git push

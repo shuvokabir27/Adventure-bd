@@ -1,0 +1,15 @@
+from ov import *
+def T(*a):
+    try:get(*a)
+    except Exception as e:print('FAIL',a[4],str(e)[:300],flush=True)
+T('buildings','building','id,height,num_floors,class,subtype,names.primary nm,sources[1].dataset ds',KP,'kp_bld.parquet')
+T('base','water','id,subtype,class,names.primary nm',KP,'kp_water.parquet')
+T('base','land_use','id,subtype,class,names.primary nm',KP,'kp_use.parquet')
+T('base','land','id,subtype,class,names.primary nm',KP,'kp_land.parquet')
+T('base','land_cover','id,subtype',KP,'kp_cover.parquet')
+T('base','infrastructure','id,subtype,class,names.primary nm',KP,'kp_infra.parquet')
+T('places','place','id,names.primary nm,categories.primary cat,confidence',KP,'kp_place.parquet')
+T('divisions','division','id,subtype,class,names.primary nm',KP,'kp_div.parquet')
+T('transportation','segment','id,subtype,class,names.primary nm,road_surface',BD,'bd_road.parquet')
+T('base','water','id,subtype,class,names.primary nm',BD,'bd_water.parquet')
+T('places','place','id,names.primary nm,categories.primary cat,confidence',BD,'bd_place.parquet')

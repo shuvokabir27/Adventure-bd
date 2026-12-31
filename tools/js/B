@@ -1,0 +1,1 @@
+cd /home/claude/kuakata-game; cp /tmp/base360/kkreal.js kkreal.js; python3 /tmp/ed361.py; node --check kuakata.js

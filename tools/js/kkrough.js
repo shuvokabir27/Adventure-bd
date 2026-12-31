@@ -1,0 +1,24 @@
+/* In a real upazila the car that drives itself does not trail behind anybody: it pulls out, horn on, threads through what room there is and is gone, and brakes hard when there is none. */
+function rough_(c,dt,V,R,at,me,left,near,S_,xl_){
+ const rd=HLS.big(me.x,me.z),w=rd.w<0?1.75:HLS.WAYS[rd.w].w,mw=S_.hw,home=-min(1.75,max(.2,w-1.35)),rim=max(.3,w-mw+(w<3?.55:.2))+((V.hu||0)>2.5?1.1:0),/* stuck: go by with less to spare */tg=(V.hu=c.v<.5?(V.hu||0)+dt:c.v>2.5?0:V.hu||0)>1.2?.27:0,W_=q=>-tg+(abs(q.fx*me.dx+q.fz*me.dz)<.9?q.w+.06+max(0,mw-.95):mw+(BG(q.q.k)?1.95:/^(moto|rick)$/.test(q.q.k)?.45+.30:/^(erick|van)$/.test(q.q.k)?.65+.30:.88+.34)),nose=2.05+xl_,yk=w<3?1.25:S_.hl>3?1.35:.95;let v=min(me.f,S_.at),sf_=99;
+ /* where they will be once they have made room */for(const q of near){q.same=q.vs>-.3;const r=q.q.ref,can=r&&q.q.v>.2&&!r.hb;q.pl=q.lat+(can?(q.same?-1:1)*(1-(r.yd||0))*yk:0);q.gap=q.g-q.l-nose}
+ const vO=max(4,v),ahead_=q=>q.g+q.l+nose+1.2>0,B=near.filter(q=>q.same&&ahead_(q)&&q.gap<12+max(0,vO-max(0,q.vs))*2.4&&q.vs<vO-(V.ot?-2.5:1.2)&&abs(q.lat-home)<W_(q)).sort((a,b)=>a.g-b.g);let to=left<12?max(-rim,V.oe):home,pass=null;
+ if(B.length&&left>18){/* those that stand close together are taken in one go */const G=[B[0]];for(const q of B.slice(1))if(q.g-G[G.length-1].g<q.l+G[G.length-1].l+10+xl_*2)G.push(q);const last=G[G.length-1],tp=(last.g+last.l+nose+1)/max(2.5,vO-max(0,last.vs))+.5;
+  const fitR=k=>G.reduce((m,q)=>max(m,(k?q.pl:q.lat)+W_(q)+.08),-9),oR=max(home,fitR(1)),now=max(home,fitR(0)),clash=o=>near.some(q=>!q.same&&q.g+q.l>-nose&&abs(q.pl-o)<W_(q)-.04&&(q.gap<0||q.gap/(vO-q.vs)<tp+(V.ot?.5:1.3)));
+  if(oR<=rim&&!clash(oR)){pass=G;to=min(rim,max(oR,min(now,rim)));if(clash(to))to=oR}
+  /* in the gap on his other side, when he hugs the middle */else{const oL=G.reduce((m,q)=>min(m,q.lat-W_(q)-.08),9);if(oL>=-rim&&!near.some(q=>abs(q.g)<q.l+nose&&abs(q.lat-oL)<W_(q))){pass=G;to=oL}}
+  for(const q of G)if(q.q.ref&&q.gap<30)q.q.ref.yT=T+.9;if(pass)for(const q of near)if(!q.same&&q.gap<70&&q.gap>-9&&q.q.ref)q.q.ref.yT=T+1.1;
+  if(pass&&!V.ot){V.ot=1;V.on=(V.on||0)+1}if(B[0].q.ref&&B[0].gap<9+c.v*1.1&&T>(V.hN||0)&&V.hR!==B[0].q.ref){if(toot(c,B[0].q.ref,3)){V.hR=B[0].q.ref;V.hN=T+2.2}}else if(!pass&&B[0].gap<8&&T>(V.hL||0)&&toot(c,B[0].q.ref,4))V.hL=T+5+random()*4;
+  if(!pass&&to===home)to=min(rim,home+.3)}
+ if(!pass)V.ot=0;
+ /* whoever is beside keeps to his side till the car is past, and it keeps off him */for(const q of near)if(abs(q.g)<q.l+nose+3.5){if(q.q.ref&&!q.q.ref.hb&&abs(q.lat-V.o)<4)q.q.ref.yT=T+.8;if(q.lat<V.o)to=max(to,min(rim,q.lat+W_(q)+.04));else to=min(to,max(-rim,q.lat-W_(q)-.04))}
+ to=cl(to,-rim,rim);
+ /* a narrow way and somebody comes: both take to the rim */if(!pass)for(const q of near)if(!q.same&&q.gap<16+(c.v-q.vs)*1.1&&q.g+q.l>-nose){if(q.q.ref)q.q.ref.yT=T+1.1;const need=q.pl-W_(q)-.05,ro=q.lat+W_(q)+.05;if(to>need)to=max(-rim,need);/* he stands on the wrong side and there is no room on the left: round him on the right */if(need<-rim&&q.q.v<.6&&q.gap<9&&ro<=rim)to=ro}
+ /* sideways: quick, but never into one who is beside */const wantV=cl((to-V.o)*2.6,-3.1,3.1)*min(1,(c.v+.6)/5);V.vo+=cl(wantV-V.vo,-8*dt,8*dt);let no=cl(V.o+V.vo*dt,-max(rim,abs(V.o)),max(rim,abs(V.o)));for(const q of near)if(abs(q.g)<q.l+nose+.35){const a=abs(q.lat-V.o),b=abs(q.lat-no);if(b<a&&b<W_(q)-.02){no=V.o;V.vo=0}}V.o=no;
+ /* how fast: as the road allows, less for what is really in the way when one gets there */for(const q of near){if(q.g+q.l+nose<0||q.g<0)continue;const rel=c.v-q.vs,tt=max(0,q.gap)/max(.5,rel)*(q.same?1:.85),o2=V.o+cl(to-V.o,-1.8*max(0,tt-.35),1.8*max(0,tt-.35)),lat2=q.lat+(q.pl-q.lat)*min(1,tt*.9);
+  if(abs(q.lat-V.o)<W_(q)-.06&&(q.same||q.gap<1.5||abs(lat2-o2)<W_(q)+.05)){if(q.same){const u=max(q.vs,0);v=min(v,q.gap<1?u*max(0,q.gap)*.9:sqrt(u*u+2*6.2*max(0,q.gap-1.3)));sf_=min(sf_,sqrt(u*u+2*7.5*max(0,q.gap-.9)))}else{v=min(v,sqrt(2*6*max(0,q.gap*.5-1.6)));sf_=min(sf_,sqrt(2*8*max(0,q.gap*.6-1)))}}
+  /* squeezing by with a hand's breadth to spare is not done at full speed */else if(q.gap<6&&abs(q.lat-V.o)<W_(q)+.45&&q.same)v=min(v,max(0,q.vs)+(abs(q.lat-V.o)<W_(q)+.12?9:14))}
+ /* somebody coming across */for(const q of near)if(q.q.v>1){const ca=q.fx*me.dx+q.fz*me.dz;if(ca>.96||ca<-.96)continue;for(let t=.2;t<2.2;t+=.25){const p=at(min(V.L,V.s+max(c.v,1.5)*t)),x=p.x-p.dz*V.o,z=p.z+p.dx*V.o,u=q.q.x+q.fx*q.q.v*t-x,y=q.q.z+q.fz*q.q.v*t-z,f=u*p.dx+y*p.dz,r=-u*p.dz+y*p.dx,sn=sqrt(1-ca*ca);if(f>-1&&f<nose+q.l*abs(ca)+.95*sn+.6&&abs(r)<mw+(BG(q.q.k)?1.25:.8)*abs(ca)+q.l*sn+.2-tg){v=min(v,t<1.1?0:max(0,c.v*t*.42-1));if(t<1.1)sf_=0;break}}}
+ /* last look */for(const q of near)if(q.g>-1&&q.gap<.8&&abs(q.lat-V.o)<W_(q)-.15){v=q.same?min(v,max(0,q.vs-.5)*(q.gap>.2?1:0)):0;sf_=min(sf_,v)}
+ if(c.v<.6&&!pass&&abs(V.o-to)>.2&&!near.some(q=>abs(q.g)<q.l+nose+.8&&abs(q.lat-(V.o+sign(to-V.o)*.3))<W_(q)))V.o+=sign(to-V.o)*.8*dt;
+@TAIL@

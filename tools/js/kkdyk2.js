@@ -1,0 +1,6 @@
+ /* the skin of the dyke: earth on its shoulders, grass on the steep side, blocks of concrete down to the beach */
+ for(const i of DKR.get(k)||[]){const A=DKP[i],B=DKP[i+1];if(A[2]<66||B[2]>4588)continue;const v=(p,o,dy)=>{const x=p[0]+p.nx*o,z=p[1]+p.nz*o;return[x,H(x,z)+dy,z]},
+  put=(a0,a1,b0,b1,ua,ub,d0,d1,n)=>{const b=F.length/8,P=[v(A,a0,d0),v(A,a1,d1),v(B,b1,d1),v(B,b0,d0)],q=[ua,ub,ub,ua],t=[A[2],A[2],B[2],B[2]],e=[P[1][0]-P[0][0],P[1][1]-P[0][1],P[1][2]-P[0][2]],f=[P[3][0]-P[0][0],P[3][1]-P[0][1],P[3][2]-P[0][2]];let N=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]];const l=hypot(...N)||1,g=N[1]<0?-1/l:1/l;for(let j=0;j<4;j++)F.push(...P[j],N[0]*g,N[1]*g,N[2]*g,q[j],t[j]);if(g>0)I.push(b,b+1,b+2,b,b+2,b+3);else I.push(b,b+2,b+1,b,b+3,b+2)};
+  const ea=A[3]+4.6,eb=B[3]+4.6,na=A[3]+1.5,nb=B[3]+1.5;put(A[3]+.3,ea,B[3]+.3,eb,361.5,363,.03,.05);put(-A[3]-.3,-na,-B[3]-.3,-nb,361.5,359.4,.03,.05);
+  const rA=(A[4]-3.3)/1.45+.5,rB=(B[4]-3.3)/1.45+.5;for(let m=0;m<3;m++)put(-na-rA*m/3,-na-rA*(m+1)/3,-nb-rB*m/3,-nb-rB*(m+1)/3,m?357:359.4,357,.06,m===2?-.12:.06);
+  const M=max(3,round(((A.D+B.D)/2-ea)/4.8)),R_=(p,e,m)=>e+(p.D-e)*m/M;for(let m=0;m<M;m++){const g_=m>=M-3,c=g_?(m-M+3)*4.8-7.2:(m%4)*4.8-7.2,K=g_?400:320;put(R_(A,ea,m),R_(A,ea,m+1),R_(B,eb,m),R_(B,eb,m+1),K+c-2.4,K+c+2.4,.07,m===M-1?-.35:.07)}}

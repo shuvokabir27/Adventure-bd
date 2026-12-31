@@ -1,0 +1,1 @@
+{"optimizations":{"splitsConfig":{"splitDimension":[{"value":"LANGUAGE","negate":true},{"value":"SCREEN_DENSITY","negate":true}]}}}

@@ -1,0 +1,20 @@
+/* ---------- steering by leaning the phone: gravity tells how far it is turned like a wheel. It works lying flat or upright, and either way round ---------- */
+const TLT={on:0,a:null,z:0,at:0,sg:0,or:0,
+ has(){return typeof DeviceOrientationEvent!=='undefined'||typeof DeviceMotionEvent!=='undefined'},
+ /* up, as the phone feels it, in its own measures: how far to the right on the screen it points */
+ put(x,y,z){const l=hypot(x,y,z);if(!(l>.3))return;const g=((typeof screen!=='undefined'&&screen.orientation&&isFinite(screen.orientation.angle)?screen.orientation.angle:+window.orientation||0)+(rot?90:0))*PI/180,s=sin(g),c=cos(g),r=(x*c-y*s)/l;
+  const a=-Math.asin(cl(r,-1,1)),n=performance.now(),d=n-this.at;this.at=n;this.a=this.a===null||d>400?a:this.a+(a-this.a)*(1-Math.exp(-d/(abs(a-this.a)>.12?38:75)))},
+ ho(e){if(e.beta===null||e.gamma===null||e.beta===undefined)return;this.or=performance.now();const b=e.beta*PI/180,g=e.gamma*PI/180;this.put(-cos(b)*sin(g),sin(b),cos(b)*cos(g))},
+ /* phones without a turning sensor: the pull alone. Some makers count it the other way round */
+ hm(e){if(performance.now()-this.or<600)return;const q=e.accelerationIncludingGravity;if(!q||q.x===null)return;const w=(typeof screen!=='undefined'&&screen.orientation?screen.orientation.angle:+window.orientation||0)*PI/180+(rot?PI/2:0),v=q.x*sin(w)+q.y*cos(w)+q.z;if(!this.sg&&abs(v)>5)this.sg=sign(v);if(this.sg)this.put(q.x*this.sg,q.y*this.sg,q.z*this.sg)},
+ async start(say_){if(this.on)return true;const bad=t=>{this.stop();if(SET.steer==='tilt'){SET.steer='sld';try{localStorage.setItem('kkSet',JSON.stringify(SET))}catch(e){}steer_()}say(t);msgT=T+6;return false};if(!this.has())return bad('এই ফোনে কাত বোঝার সেন্সর নেই, স্লাইডার চালু থাকল');
+  /* an iPhone asks first, and only after a touch */try{const Q=[typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent,typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent].filter(q=>q&&q.requestPermission).map(q=>q.requestPermission());if(Q.length){const r=await Promise.all(Q);if(!r.includes('granted'))return bad('সেন্সরের অনুমতি দেননি, স্লাইডার চালু থাকল')}}catch(e){if(!say_){this.wait();return false}return bad('সেন্সর চালু করা গেল না, স্লাইডার চালু থাকল')}
+  this.on=1;this.a=null;this.fo=this.fo||(e=>this.ho(e));this.fm=this.fm||(e=>this.hm(e));addEventListener('deviceorientation',this.fo);addEventListener('devicemotion',this.fm);this.ck=setTimeout(()=>{if(this.on&&this.a===null)bad('এই ফোনে বা লিংকে সেন্সর পাওয়া গেল না, স্লাইডার চালু থাকল')},2500);if(say_){say('মোবাইল কাত করে ঘোরান। হুইলে চাপ দিলে এখনকার অবস্থাই সোজা ধরা হবে');msgT=T+6}return true},
+ stop(){this.on=0;this.a=null;clearTimeout(this.ck);if(this.fo){removeEventListener('deviceorientation',this.fo);removeEventListener('devicemotion',this.fm)}},
+ wait(){if(this.w_)return;this.w_=1;const f=()=>{this.w_=0;root.removeEventListener('click',f,true);if(SET.steer==='tilt')this.start()};root.addEventListener('click',f,true)},
+ /* how far the wheel is turned, or nothing */
+ v(){if(SET.steer!=='tilt'||!this.on||this.a===null||performance.now()-this.at>700)return null;const a=this.a-this.z,q=abs(a),d=.035,f=[0,.80,.58,.42][SET.tls]||.58;return q<d?0:sign(a)*min(1,(q-d)/(f-d))},
+ zero(){if(this.a===null)return;this.z=cl(this.a,-.5,.5);vib(20);say('এখনকার অবস্থা সোজা ধরা হলো')},
+ /* offered once, when he first sits in a car on a phone */
+ offer(){try{if(SET.steer==='tilt'||!this.has()||!matchMedia('(pointer:coarse)').matches||localStorage.getItem('kkTilt'))return;if(P.ride||NET.race||M||THF.L.size||busy()||DRV.on)return;localStorage.setItem('kkTilt','1')}catch(e){return}ask('মোবাইল কাত করে চালাবেন?','ডানে-বামে কাত করলে গাড়ি সেদিকে ঘুরবে। সেটিংসের "স্টিয়ারিং" থেকে যেকোনো সময় বদলানো যাবে।',[{t:'চালু করুন',c:'y',f:()=>setOne('steer','tilt')},{t:'এখন না',c:'x'}])},
+ build(){const e=$('#kwl');e.addEventListener('pointerdown',v=>{if(SET.steer!=='tilt')return;v.stopImmediatePropagation();v.preventDefault();this.zero()},true);if(SET.steer==='tilt'){const P_=typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission;P_?this.wait():this.start()}}};

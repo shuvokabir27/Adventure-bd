@@ -1,0 +1,16 @@
+node_modules/
+.wrangler/
+__pycache__/
+*.jks
+*.keystore
+*.pfx
+.env
+.dev.vars
+.adv_setup
+*.apk
+*.aab
+*.exe
+*.msix
+*.msixvc
+*.ekb
+akh_*

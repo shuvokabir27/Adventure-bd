@@ -1,0 +1,10 @@
+ /* Raja Filling Station: west of the highway beyond the bridge of Mohipur, its face to the road. (u along the road, v towards it) */
+ if(RAJ){const[X,Z,h]=RAJ,s=sin(h),c=cos(h),Y=4.04,at=(n,u,v,a=0,ca=0,cb=0,sc=1,y=0)=>{const x=X+c*u+s*(v-4.4),z=Z-s*u+c*(v-4.4);ZSET.push({n,x,z,h:h+a,s:sc,ca,cb,a:'J',d:0,o:0,y:Y+y});zput(x,z,2);return x},r=(g=>()=>(g=g*16807%2147483647)/2147483647)(77);
+  for(let u=-24;u<=30;u+=6)for(let v=-14;v<=27;v+=6)zput(X+c*u+s*(v-4.4),Z-s*u+c*(v-4.4),4.4);
+  gone(X,Z,(x,z)=>{const a=x-X,b=z-Z,u=c*a-s*b,v=s*a+c*b+4.4;return u>-46&&u<36&&v>-19&&v<34});
+  at('zrjy',0,0);at('zrjx',0,0);at('zrjg',-10.05,-3.9);at('zrjd',-10.7,15.2);at('zrjd',9.7,14.8);at('zrjw',-43,3.4,0,0,0,1,-1.40);at('pump',0,0);at('pumps',0,20.5,PI/2);at('pylon',-4.7,26.9,PI/2);at('pnote',7.4,12.4,.25);at('pnote',-7.2,12.6,-.2);at('phouse',-17,-6);at('pshed',24,-11,-.1);at('ptruck',22.5,3,.3);
+  at('pbar',20,-8.4);at('drums',12.4,-4.6,1);at('pstool',6.6,4.4-1.2,.3);at('bench',9.4,-1.4);
+  for(const[u,v,a,k]of[[-6.3,-1.2,.2,0],[-7.4,-1.1,.25,1],[-8.5,-1.2,.15,2],[11.6,.4,-.2,3],[13,.2,-.1,4],[1.6,23,PI/2+.06,1]])at('moto',u,v,a,[[34,38,46],[30,64,150],[158,28,32],[40,42,48],[190,84,24]][k],[60,64,72]);
+  for(let i=0;i<4;i++)at('pwall',17+i*3.05,-15,0,[[210,44,48],[228,110,144],[238,218,64],[34,140,78]][i]);for(let i=0;i<8;i++)at('pwall',29.4,-13.4+i*3.05,PI/2,[[204,112,88],[64,140,204],[236,234,226]][i%3]);
+  for(const u of[-5.6,-3,-1,1,3,5.6])at('cpost',u,28);
+  const G=[166,166,152];for(const[n,u,v,q]of[['tal0',-31,18,.95],['tal1',-34,12,.9],['tal0',-30,26,.85],['palm0',-29,-10,1],['palm1',-24,-16,.95],['palm0',-6,-20,1],['palm1',10,-19,.95],['palm0',33,-6,.95],['palm1',35,16,.9],['mango0',-34,-14,.9],['mango2',2,-22,.85],['jack0',17,-20,.85],['mango1',36,-16,.9],['banana',-27,-4,1.1],['banana',-26,.5,1.2],['banana',-28.5,3,1],['banana',-23.5,-13,1.1],['banana',13,-18,1.1],['banana',26,-18,1.2],['supa0',-15,-19,.8],['supa0',33,4,.75]])at(n,u,v,u,G,G,q,-.1);for(let i=0;i<17;i++)at(i%5===3?'sh_green':'tuft',-5.4+r()*11,25.8+r()*2.2,r()*6,G,G,i%5===3?.35:.55+r()*.3)}

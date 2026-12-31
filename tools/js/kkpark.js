@@ -1,0 +1,30 @@
+/* ---------- where a car that was sent for is left: an empty, quiet piece of ground beside him who called; and where it stands is shown ---------- */
+/* how far the boughs of each tree reach below three metres */const TREE=@TREE@;
+const FURN=new Map(),furnAdd=(n,c,o)=>{const tr=TREE[n];if(!tr&&!/^(lounger|umbrella|pstool|table|swing|ball|camp|flag|bamboo)$/.test(n))return;const r0=tr||(n==='lounger'?1.0:n==='umbrella'?.9:.6);for(let i=0;i<c;i++){const q=(o+i)*14,x=inst[q+3],z=inst[q+11],k=ck(x,z),r=tr?r0*hypot(inst[q],inst[q+8]):r0;let L=FURN.get(k);if(!L)FURN.set(k,L=[]);L.push([x,z,r])}},
+ furnNear=(x,z,R,f)=>{for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const L=FURN.get(ck(x+i*CS,z+j*CS));if(L)for(const e of L)if((e[0]-x)**2+(e[1]-z)**2<(R+e[2])**2&&f(e))return true}return false},
+ /* would the body stand on a bench or a parasol */furnHit=(S,x,z,h)=>{const s=sin(h),k=cos(h);return furnNear(x,z,S.hl+.5,e=>{const a=e[0]-x,b=e[1]-z;return abs(a*k+b*s)<S.hw+e[2]&&abs(a*s-b*k)<S.hl+e[2]})};
+const PRK={
+ /* free all round, off the lane, dry, level, nobody near. Returns how lively it is there, or null */
+ clear(x,z,S){const R=S.hl+.7,hill=x>HLS.X0,y=hgt(x,z);if(y<.55||zone(x,z)!=='main')return null;if(hypot(x-P.x,z-P.z)<R+1)return null;const b=PED.lane(x,z);if(b&&b[2]<S.hw+3.6+(S.hl>3?1:0))return null;
+  for(const[r,n]of[[R,14],[R*.5,7]])for(let i=0;i<n;i++){const a=i*TAU/n,X=x+cos(a)*r,Z=z+sin(a)*r,f=spot(X,Z,y+.6);if(f===null||abs(f-y)>(hill?r*.22:.42)||rail(X,Z,y)||hill&&HLS.wall(X,Z))return null}
+  if(furnNear(x,z,R,()=>true))return null;for(const c of CARS)if(hypot(c.x-x,c.z-z)<R+vsp(c).hl+.5)return null;for(const c of HB)if(hypot(c.hb.x-x,c.hb.z-z)<R+3)return null;
+  let n=0;const see=(X,Z)=>{const d=hypot(X-x,Z-z);if(d<R+1.1)return true;if(d<R+6)n++;return false};for(const s of D.c.st)if(!s.no&&see(s.pd?s.pd.x:s[2],s.pd?s.pd.z:s[4]))return null;for(const s of NPC)if(see(s[2],s[4]))return null;for(const o of PED.D)if(see(o.x,o.z))return null;for(const m of RSC.men())if(see(m.x,m.z))return null;
+  for(const s of D.c.wk){if(s.no)continue;const u=s[3]-s[1],v=s[4]-s[2],t=cl(((x-s[1])*u+(z-s[2])*v)/(u*u+v*v||1),0,1),d=hypot(s[1]+u*t-x,s[2]+v*t-z);if(d<R+.5)return null;if(d<R+4)n++}furnNear(x,z,R+5,()=>{n+=.8;return false});return n},
+ *find(S,x,z,n=6){const L=[];let end=64;for(let r=S.hl+4.2;r<end;r+=2.6){const m=ceil(TAU*r/3.4);for(let i=0;i<m;i++){const a=i*TAU/m+r,X=x+cos(a)*r,Z=z+sin(a)*r,c=this.clear(X,Z,S);if(c!==null){const w=abs(wrap(atan2(X-x,-(Z-z))-C.a));L.push({x:X,z:Z,s:r+min(c,9)*1.7+w*2.2});if(L.length===n)end=min(end,r+17)}if(i%6===5)yield}}return L.sort((a,b)=>a.s-b.s)},
+ /* the best one that can really be driven to; without any, a bay at the side of the road */
+ *plan(q,W,road){const S=VS[q.k],L=yield*this.find(S,P.x,P.z);const T_=[];for(const p of L){if(T_.length>4)break;if(T_.some(o=>hypot(o.x-p.x,o.z-p.z)<5))continue;T_.push(p)}
+  if(W)for(const p of T_){const w=yield*RSC.way(q.k,W,p.x,p.z,.6,1);if(w.ok){const e=w.R[w.R.length-1];if(hypot(e.x-p.x,e.z-p.z)<2.6)return{w,p}}}
+  return{w:null,p:T_[0]||null}},
+ /* the car that is his own, not the one he sits in */mine(){if(RSC.dl&&RSC.dl.c&&RSC.dl.s===0)return RSC.dl.c;for(let i=CARS.length;i--;){const c=CARS[i];if(c.own&&!c.dead&&!c.tb&&c!==P.car&&!c.gar)return c}return null},
+ far:d=>d<950?bn(max(5,round(d/5)*5))+' মিটার':bn((d/1000).toFixed(1))+' কিমি',
+ side(x,z){const a=wrap(atan2(x-P.x,-(z-P.z))-C.a);return abs(a)<.55?'সামনে':abs(a)>2.4?'পেছনে':a>0?'ডান দিকে':'বাম দিকে'},
+ way(c){nav={k:'dlc',p:{k:'dlc',n:'আপনার গাড়ি',x:c.x,z:c.z,s:'',i:'',c:'#e88a0c'},r:null,t:0,dots:[]};plan();AU.free=false},
+ show(){const c=this.mine();if(!c)return P.car?'আপনি তো গাড়িতেই আছেন':'এখন আপনার কোনো গাড়ি নেই, আগে একটা পাঠাতে বলুন';const d=hypot(c.x-P.x,c.z-P.z);if(RSC.dl&&RSC.dl.s===0)return vsp(c).n+' আসছে, এখন '+this.far(d)+' দূরে';if(IN)outdoors();if(d>13)this.way(c);return vsp(c).n+' আছে আপনার '+this.side(c.x,c.z)+', '+this.far(d)+' দূরে'},
+ CAR:'<path d="M3 16v-3.500l2-.8 2-4.200h9l2.600 4.200 2.400.8V16h-2a2.300 2.300 0 0 1-4.600 0H9.600A2.300 2.300 0 0 1 5 16z" fill="currentColor"/><path d="M8 11l1.200-2.200h2.300V11zm4.800 0V8.800h2.400l1.400 2.200z" fill="#14211c"/>',
+ /* a label in the picture: where it stands and how far; at the rim with an arrow when it is out of view */
+ label(){const e=$('#kcl'),c=IN||pick||GAR.on||P.sail||P.car&&P.car.own?null:this.mine(),d=c?hypot(c.x-P.x,c.z-P.z):0,on=!!c&&d>5&&d<1500&&!!VP;if(e.hidden===on)e.hidden=!on;if(!on)return;const v=VP,x=c.x,y=c.y+vsp(c).hh*2+1.5,z=c.z,w=v[3]*x+v[7]*y+v[11]*z+v[15];let X=(v[0]*x+v[4]*y+v[8]*z+v[12])/abs(w||1e-3),Y=(v[1]*x+v[5]*y+v[9]*z+v[13])/abs(w||1e-3);const W=host_w(),H=host_h(),mx=62,mt=W>H?52:150,mb=W>H?70:210;let u=(X*.5+.5)*W,q=(.5-Y*.5)*H,o=w<=0||u<mx||u>W-mx||q<mt||q>H-mb,a=0;if(o){let p=X,r=-Y;if(w<=0&&r<0)r=-r;const l=hypot(p,r)||1;p/=l;r/=l;const cx=W/2,cy=(mt+H-mb)/2,k=min((W/2-mx)/max(abs(p),1e-3),((H-mb-mt)/2)/max(abs(r),1e-3));u=cx+p*k;q=cy+r*k;a=atan2(p,-r)}
+  e.style.transform=`translate(${u.toFixed(1)}px,${q.toFixed(1)}px) translate(-50%,-100%)`;const t=(RSC.dl&&RSC.dl.s===0?'আসছে · ':'')+this.far(d);if(e.dataset.t!==t){e.dataset.t=t;e.lastElementChild.textContent=t}e.classList.toggle('o',o);e.firstElementChild.style.transform=`rotate(${o?(a-PI/2).toFixed(2):PI/2}rad)`},
+ /* the same on the small map (at its rim when far) and on the big one */
+ icon(x,s){x.fillStyle='#ffb638';x.strokeStyle='#14211c';x.lineWidth=2;x.beginPath();x.arc(0,0,11*s,0,7);x.fill();x.stroke();x.fillStyle='#14211c';x.beginPath();x.moveTo(-7*s,3.5*s);x.lineTo(-7*s,0);x.lineTo(-4.4*s,-.8*s);x.lineTo(-2.6*s,-4.4*s);x.lineTo(3*s,-4.4*s);x.lineTo(5*s,-.8*s);x.lineTo(7*s,0);x.lineTo(7*s,3.5*s);x.closePath();x.fill();for(const u of[-3.6,3.6]){x.beginPath();x.arc(u*s,3.8*s,1.9*s,0,7);x.fill()}},
+ mini(x,w,s){const c=this.mine();if(!c)return;let u=(c.x-P.x)*MS*s,v=(c.z-P.z)*MS*s;const a=-C.a,p=u*cos(a)-v*sin(a),q=u*sin(a)+v*cos(a),l=hypot(p,q),m=w/2-17,k=l>m?m/l:1;x.save();x.translate(p*k,q*k);this.icon(x,1.25);x.restore()}};
+const host_w=()=>$('#kr').clientWidth,host_h=()=>$('#kr').clientHeight;
